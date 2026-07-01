@@ -26,6 +26,11 @@
 
 <form action="https://formspree.io/f/mojokvlb" method="POST">
 
+<!-- ✅ Formspree hidden fields -->
+<input type="hidden" name="_subject" value="New Bun Business Submission">
+<input type="hidden" name="_next" value="https://your-username.github.io/">
+<input type="hidden" name="_captcha" value="false">
+
 <!-- Basic Info -->
 <label>Business Name</label>
 <input type="text" name="business_name">
@@ -58,18 +63,17 @@
 <textarea name="unique"></textarea>
 
 <!-- Ordering -->
-<label>How do customers order?</label>
-<select name="ordering">
-  <option>Instagram DM</option>
-  <option>Phone</option>
-  <option>Text message</option>
-  <option>Other</option>
-</select>
+<label>How do customers order? (tick all that apply)</label><br>
+<input type="checkbox" name="ordering[]" value="Instagram DM"> Instagram DM<br>
+<input type="checkbox" name="ordering[]" value="Phone"> Phone<br>
+<input type="checkbox" name="ordering[]" value="Text message"> Text message<br>
+<input type="checkbox" name="ordering[]" value="Facebook"> Facebook<br>
+<input type="checkbox" name="ordering[]" value="Other"> Other<br>
 
-<label>Contact info (phone or IG)</label>
+<label>Contact info (phone or Instagram)</label>
 <input type="text" name="contact">
 
-<label>Pickup or delivery?</label><br>
+<label>Pickup or delivery? (tick all that apply)</label><br>
 <input type="checkbox" name="service[]" value="Pickup"> Pickup<br>
 <input type="checkbox" name="service[]" value="Delivery"> Delivery<br>
 
