@@ -2,100 +2,517 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>Bun Business Info Form</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bun Business – Ad Info</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
+
 <style>
-  body {
-    font-family: Arial, sans-serif;
-    max-width: 700px;
-    margin: 20px auto;
-    padding: 20px;
+  :root{
+    --paper:#FAF3EC;
+    --card:#FFFFFF;
+    --ink:#2A2320;
+    --ink-soft:#8A7C70;
+    --chili:#DE3B26;
+    --chili-deep:#B92C1B;
+    --line:#EFE3D6;
+    --chip:#F3EADF;
+    --chip-hover:#EBDFD1;
+    --placeholder:#B9AC9D;
   }
-  label {
-    font-weight: bold;
+
+  *{ box-sizing:border-box; }
+  html{ -webkit-text-size-adjust:100%; }
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'DM Sans',-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
   }
-  input, textarea, select {
-    width: 100%;
-    padding: 8px;
-    margin: 8px 0 16px;
+  .wrap{ max-width:640px; margin:0 auto; padding:26px 18px 60px; }
+
+  /* ---------- hero ---------- */
+  .hero{ text-align:center; padding:14px 4px 26px; }
+  .steamer{ position:relative; width:96px; height:84px; margin:0 auto 10px; }
+  .steamer svg{ display:block; width:96px; height:84px; }
+  .steam{
+    position:absolute; top:2px; width:6px; height:18px; border-radius:999px;
+    background:linear-gradient(to top, rgba(255,255,255,0), rgba(150,138,128,.6));
+    filter:blur(1px); opacity:0;
+  }
+  .s1{ left:36px; animation:rise 2.6s ease-in-out infinite; }
+  .s2{ left:47px; animation:rise 2.6s ease-in-out .55s infinite; }
+  .s3{ left:58px; animation:rise 2.6s ease-in-out 1.1s infinite; }
+  @keyframes rise{
+    0%{ opacity:0; transform:translateY(6px) scaleY(.6); }
+    28%{ opacity:.9; }
+    100%{ opacity:0; transform:translateY(-18px) scaleY(1.15); }
+  }
+  h1{
+    font-family:'Baloo 2',sans-serif; font-weight:800;
+    font-size:clamp(28px,7vw,38px); line-height:1.08;
+    margin:0 0 10px; letter-spacing:-.01em;
+  }
+  .lede{ font-size:15.5px; color:var(--ink-soft); max-width:440px; margin:0 auto; }
+
+  /* ---------- section card ---------- */
+  .card{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:20px;
+    padding:22px 20px;
+    margin-bottom:16px;
+    box-shadow:0 1px 2px rgba(42,26,20,.03), 0 14px 30px -22px rgba(42,26,20,.22);
+  }
+  .sec-head{ display:flex; align-items:center; gap:12px; margin-bottom:2px; }
+  .badge{
+    flex:none; width:34px; height:34px; border-radius:11px;
+    background:var(--chili); color:#fff;
+    display:grid; place-items:center;
+    font-family:'Baloo 2',sans-serif; font-weight:800; font-size:16px;
+    box-shadow:0 5px 12px -4px rgba(222,59,38,.6);
+  }
+  .eyebrow{
+    font-size:11.5px; font-weight:700; letter-spacing:.16em;
+    text-transform:uppercase; color:var(--chili);
+  }
+  .sec-title{
+    font-family:'Baloo 2',sans-serif; font-weight:700;
+    font-size:21px; margin:1px 0 0;
+  }
+
+  /* ---------- question ---------- */
+  .q{ border:0; padding:0; margin:20px 0 0; min-width:0; }
+  .q:first-of-type{ margin-top:16px; }
+  .q-label{ display:block; width:100%; padding:0; font-size:16px; font-weight:600; }
+  .q-help{ font-size:13.5px; color:var(--ink-soft); margin-top:3px; }
+
+  .chips{ display:flex; flex-wrap:wrap; gap:8px; margin-top:11px; }
+  .chip{ position:relative; cursor:pointer; user-select:none; }
+  .chip input{ position:absolute; inset:0; width:100%; height:100%; margin:0; opacity:0; cursor:pointer; }
+  .chip-face{
+    display:inline-flex; align-items:center; gap:6px;
+    padding:9px 14px; border-radius:999px;
+    background:var(--chip); border:1.5px solid transparent;
+    font-size:14.5px; font-weight:500; color:var(--ink);
+    transition:background .15s, border-color .15s, color .15s, transform .08s;
+  }
+  .chip:hover .chip-face{ background:var(--chip-hover); }
+  .chip:active .chip-face{ transform:scale(.96); }
+  .chip input:checked + .chip-face{
+    background:var(--chili); color:#fff; border-color:var(--chili-deep);
+  }
+  .chip input:checked + .chip-face::before{ content:"✓"; font-weight:700; margin-right:1px; }
+  .chip input:focus-visible + .chip-face{ outline:3px solid rgba(222,59,38,.35); outline-offset:2px; }
+
+  .detail{ margin-top:11px; }
+  .detail input, .detail textarea{
+    width:100%; padding:11px 13px; border-radius:12px;
+    border:1.5px solid var(--line); background:var(--card);
+    font-family:inherit; font-size:15px; color:var(--ink);
+    transition:border-color .15s, box-shadow .15s;
+  }
+  .detail textarea{ min-height:64px; resize:vertical; }
+  .detail input::placeholder, .detail textarea::placeholder{ color:var(--placeholder); }
+  .detail input:focus, .detail textarea:focus{
+    outline:none; border-color:var(--chili);
+    box-shadow:0 0 0 3px rgba(222,59,38,.12);
+  }
+
+  /* text-only question uses same field styling directly under the label */
+  .q .detail:first-of-type{ margin-top:11px; }
+
+  /* ---------- submit ---------- */
+  .send{
+    width:100%; margin-top:6px;
+    padding:16px 20px; border:0; border-radius:16px; cursor:pointer;
+    background:linear-gradient(180deg, var(--chili), var(--chili-deep));
+    color:#fff; font-family:'Baloo 2',sans-serif; font-weight:700; font-size:18px;
+    box-shadow:0 10px 22px -8px rgba(222,59,38,.55);
+    transition:transform .1s, box-shadow .15s, filter .15s;
+  }
+  .send:hover{ transform:translateY(-1px); box-shadow:0 14px 26px -8px rgba(222,59,38,.6); }
+  .send:active{ transform:translateY(0); filter:brightness(.96); }
+  .send:focus-visible{ outline:3px solid rgba(222,59,38,.4); outline-offset:3px; }
+  .foot{ text-align:center; font-size:13px; color:var(--ink-soft); margin-top:12px; }
+
+  @media (prefers-reduced-motion: reduce){
+    .steam{ animation:none; opacity:.5; }
+    .send:hover{ transform:none; }
   }
 </style>
 </head>
 <body>
+<div class="wrap">
 
-<h2>Chinese Bun Business – Ad Info Form</h2>
+  <header class="hero">
+    <div class="steamer">
+      <span class="steam s1"></span><span class="steam s2"></span><span class="steam s3"></span>
+      <svg viewBox="0 0 96 84" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <ellipse cx="48" cy="79" rx="34" ry="4.5" fill="#E7D8C6" opacity=".7"/>
+        <!-- steamer rim (back) -->
+        <rect x="6" y="46" width="84" height="14" rx="7" fill="#C99447"/>
+        <!-- bao -->
+        <path d="M20 50c0-15 12-25 28-25s28 10 28 25c0 6-3 9-8 9H28c-5 0-8-3-8-9z" fill="#FDF7EF"/>
+        <path d="M48 27c-2 6-2 10 0 15M48 27c5 4 8 8 9 14M48 27c-5 4-8 8-9 14" stroke="#E7D5BE" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+        <ellipse cx="38" cy="38" rx="7" ry="4.5" fill="#fff" opacity=".55"/>
+        <!-- steamer front band + slats -->
+        <rect x="8" y="56" width="80" height="24" rx="8" fill="#E6B85E"/>
+        <g stroke="#CFA04D" stroke-width="1.6">
+          <line x1="20" y1="60" x2="20" y2="76"/><line x1="32" y1="60" x2="32" y2="76"/>
+          <line x1="44" y1="60" x2="44" y2="76"/><line x1="56" y1="60" x2="56" y2="76"/>
+          <line x1="68" y1="60" x2="68" y2="76"/><line x1="80" y1="60" x2="80" y2="76"/>
+        </g>
+        <rect x="8" y="56" width="80" height="6" rx="3" fill="#F0C976"/>
+      </svg>
+    </div>
+    <h1>Let's make your bun reels 🥟</h1>
+    <p class="lede">Hey! Fill this in so I've got what I need to film &amp; edit your Instagram ads. Tick what fits, add a line where you want. ~5 mins — skip anything that doesn't apply.</p>
+  </header>
 
-<form action="https://formspree.io/f/mojokvlb" method="POST">
+  <form action="https://formspree.io/f/mojokvlb" method="POST">
+    <!-- Formspree settings -->
+    <input type="hidden" name="_subject" value="New bun business ad info">
+    <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off">
+    <!-- Optional: after submit, send them to a page instead of Formspree's default.
+         Uncomment and set your real URL:
+    <input type="hidden" name="_next" value="https://your-username.github.io/thanks.html"> -->
 
-<!-- ✅ Formspree hidden fields -->
-<input type="hidden" name="_subject" value="New Bun Business Submission">
-<input type="hidden" name="_next" value="https://your-username.github.io/">
-<input type="hidden" name="_captcha" value="false">
+    <!-- ============ 1. BASICS ============ -->
+    <section class="card">
+      <div class="sec-head"><span class="badge">1</span><span class="eyebrow">The basics</span></div>
+      <h2 class="sec-title">Who &amp; where</h2>
 
-<!-- Basic Info -->
-<label>Business Name</label>
-<input type="text" name="business_name">
+      <div class="q">
+        <label class="q-label" for="business_name">Business name</label>
+        <div class="q-help">What it'll be called on Instagram.</div>
+        <div class="detail"><input id="business_name" type="text" name="business_name" placeholder="e.g. Mama Lin's Buns"></div>
+      </div>
 
-<label>Short tagline (one sentence for ads)</label>
-<input type="text" name="tagline" placeholder="Example: Fresh handmade buns every day!">
+      <div class="q">
+        <label class="q-label" for="area">Where do you sell?</label>
+        <div class="q-help">Suburb or city — so I can target locals in the ad.</div>
+        <div class="detail"><input id="area" type="text" name="area" placeholder="e.g. Bankstown, Sydney"></div>
+      </div>
 
-<label>Location (Suburb or area)</label>
-<input type="text" name="location">
+      <fieldset class="q">
+        <legend class="q-label">Got any branding yet?</legend>
+        <div class="chips">
+          <label class="chip"><input type="checkbox" name="branding[]" value="Logo"><span class="chip-face">Logo</span></label>
+          <label class="chip"><input type="checkbox" name="branding[]" value="Brand colours"><span class="chip-face">Brand colours</span></label>
+          <label class="chip"><input type="checkbox" name="branding[]" value="A name only"><span class="chip-face">Just a name</span></label>
+          <label class="chip"><input type="checkbox" name="branding[]" value="Nothing yet"><span class="chip-face">Nothing yet</span></label>
+        </div>
+        <div class="detail"><input type="text" name="branding_note" placeholder="Colours / logo you want me to match?"></div>
+      </fieldset>
+    </section>
 
-<!-- Products -->
-<label>What buns do you sell?</label>
-<textarea name="products" placeholder="Example: BBQ pork buns, chicken buns, veggie buns"></textarea>
+    <!-- ============ 2. STORY ============ -->
+    <section class="card">
+      <div class="sec-head"><span class="badge">2</span><span class="eyebrow">Your story</span></div>
+      <h2 class="sec-title">Why you started</h2>
 
-<label>Price range</label>
-<input type="text" name="price_range" placeholder="Example: $3 each / 3 for $8">
+      <fieldset class="q">
+        <legend class="q-label">Why did you start making buns?</legend>
+        <div class="q-help">New businesses sell on story — this can go on screen.</div>
+        <div class="chips">
+          <label class="chip"><input type="checkbox" name="why_started[]" value="Family recipe"><span class="chip-face">Family recipe</span></label>
+          <label class="chip"><input type="checkbox" name="why_started[]" value="Missed real bao"><span class="chip-face">Missed real bao</span></label>
+          <label class="chip"><input type="checkbox" name="why_started[]" value="Love feeding people"><span class="chip-face">Love feeding people</span></label>
+          <label class="chip"><input type="checkbox" name="why_started[]" value="Cultural pride"><span class="chip-face">Cultural pride</span></label>
+          <label class="chip"><input type="checkbox" name="why_started[]" value="Extra income"><span class="chip-face">Extra income</span></label>
+        </div>
+        <div class="detail"><input type="text" name="why_started_note" placeholder="Say it in one line"></div>
+      </fieldset>
 
-<label>Best selling item</label>
-<input type="text" name="best_seller">
+      <fieldset class="q">
+        <legend class="q-label">How long have you been making these?</legend>
+        <div class="chips">
+          <label class="chip"><input type="radio" name="how_long" value="Just starting"><span class="chip-face">Just starting</span></label>
+          <label class="chip"><input type="radio" name="how_long" value="A few months"><span class="chip-face">A few months</span></label>
+          <label class="chip"><input type="radio" name="how_long" value="Years"><span class="chip-face">Years</span></label>
+          <label class="chip"><input type="radio" name="how_long" value="Since childhood"><span class="chip-face">Since childhood</span></label>
+        </div>
+        <div class="detail"><input type="text" name="how_long_note" placeholder="Anything to add?"></div>
+      </fieldset>
 
-<!-- Selling Points -->
-<label>What makes your buns special? (tick all that apply)</label><br>
-<input type="checkbox" name="special[]" value="Homemade"> Homemade<br>
-<input type="checkbox" name="special[]" value="Fresh daily"> Fresh daily<br>
-<input type="checkbox" name="special[]" value="Authentic recipe"> Authentic recipe<br>
-<input type="checkbox" name="special[]" value="No preservatives"> No preservatives<br>
-<input type="checkbox" name="special[]" value="Family recipe"> Family recipe<br>
+      <div class="q">
+        <label class="q-label" for="recipe_story">Story behind the recipe?</label>
+        <div class="q-help">Optional but gold for a caption.</div>
+        <div class="detail"><input id="recipe_story" type="text" name="recipe_story" placeholder="e.g. Grandma's char siu bao from Guangzhou"></div>
+      </div>
+    </section>
 
-<label>Anything else unique?</label>
-<textarea name="unique"></textarea>
+    <!-- ============ 3. THE BUNS ============ -->
+    <section class="card">
+      <div class="sec-head"><span class="badge">3</span><span class="eyebrow">The buns</span></div>
+      <h2 class="sec-title">What you sell</h2>
 
-<!-- Ordering -->
-<label>How do customers order? (tick all that apply)</label><br>
-<input type="checkbox" name="ordering[]" value="Instagram DM"> Instagram DM<br>
-<input type="checkbox" name="ordering[]" value="Phone"> Phone<br>
-<input type="checkbox" name="ordering[]" value="Text message"> Text message<br>
-<input type="checkbox" name="ordering[]" value="Facebook"> Facebook<br>
-<input type="checkbox" name="ordering[]" value="Other"> Other<br>
+      <fieldset class="q">
+        <legend class="q-label">What buns do you sell?</legend>
+        <div class="chips">
+          <label class="chip"><input type="checkbox" name="products[]" value="BBQ pork (char siu)"><span class="chip-face">BBQ pork (char siu)</span></label>
+          <label class="chip"><input type="checkbox" name="products[]" value="Chicken"><span class="chip-face">Chicken</span></label>
+          <label class="chip"><input type="checkbox" name="products[]" value="Veggie"><span class="chip-face">Veggie</span></label>
+          <label class="chip"><input type="checkbox" name="products[]" value="Custard (lai wong)"><span class="chip-face">Custard</span></label>
+          <label class="chip"><input type="checkbox" name="products[]" value="Red bean"><span class="chip-face">Red bean</span></label>
+          <label class="chip"><input type="checkbox" name="products[]" value="Pork & cabbage"><span class="chip-face">Pork &amp; cabbage</span></label>
+          <label class="chip"><input type="checkbox" name="products[]" value="Plain mantou"><span class="chip-face">Plain mantou</span></label>
+        </div>
+        <div class="detail"><input type="text" name="products_note" placeholder="List everything / anything I missed"></div>
+      </fieldset>
 
-<label>Contact info (phone or Instagram)</label>
-<input type="text" name="contact">
+      <fieldset class="q">
+        <legend class="q-label">How are they cooked?</legend>
+        <div class="chips">
+          <label class="chip"><input type="checkbox" name="cooked[]" value="Steamed"><span class="chip-face">Steamed</span></label>
+          <label class="chip"><input type="checkbox" name="cooked[]" value="Baked"><span class="chip-face">Baked</span></label>
+          <label class="chip"><input type="checkbox" name="cooked[]" value="Pan-fried"><span class="chip-face">Pan-fried</span></label>
+        </div>
+      </fieldset>
 
-<label>Pickup or delivery? (tick all that apply)</label><br>
-<input type="checkbox" name="service[]" value="Pickup"> Pickup<br>
-<input type="checkbox" name="service[]" value="Delivery"> Delivery<br>
+      <div class="q">
+        <label class="q-label" for="star_item">Your star item?</label>
+        <div class="q-help">The one to hero in the video.</div>
+        <div class="detail"><input id="star_item" type="text" name="star_item" placeholder="e.g. Char siu bao"></div>
+      </div>
 
-<!-- Ad Content -->
-<label>One short sentence you want in the video</label>
-<input type="text" name="main_message" placeholder="Example: Try Melbourne’s freshest buns!">
+      <fieldset class="q">
+        <legend class="q-label">Any dietary options?</legend>
+        <div class="chips">
+          <label class="chip"><input type="checkbox" name="dietary[]" value="Vegetarian"><span class="chip-face">Vegetarian</span></label>
+          <label class="chip"><input type="checkbox" name="dietary[]" value="Vegan"><span class="chip-face">Vegan</span></label>
+          <label class="chip"><input type="checkbox" name="dietary[]" value="Halal"><span class="chip-face">Halal</span></label>
+          <label class="chip"><input type="checkbox" name="dietary[]" value="No MSG"><span class="chip-face">No MSG</span></label>
+          <label class="chip"><input type="checkbox" name="dietary[]" value="Nut-free"><span class="chip-face">Nut-free</span></label>
+          <label class="chip"><input type="checkbox" name="dietary[]" value="None"><span class="chip-face">None</span></label>
+        </div>
+        <div class="detail"><input type="text" name="dietary_note" placeholder="Anything else?"></div>
+      </fieldset>
+    </section>
 
-<label>Any promotions?</label>
-<input type="text" name="promotion" placeholder="Example: Opening special 10% off">
+    <!-- ============ 4. WHY GOOD ============ -->
+    <section class="card">
+      <div class="sec-head"><span class="badge">4</span><span class="eyebrow">The good stuff</span></div>
+      <h2 class="sec-title">What makes them special</h2>
 
-<label>Tone of the ad</label>
-<select name="tone">
-  <option>Fun</option>
-  <option>Professional</option>
-  <option>Luxury</option>
-  <option>Casual</option>
-</select>
+      <fieldset class="q">
+        <legend class="q-label">Why are yours better than shop-bought?</legend>
+        <div class="chips">
+          <label class="chip"><input type="checkbox" name="usp[]" value="Handmade"><span class="chip-face">Handmade</span></label>
+          <label class="chip"><input type="checkbox" name="usp[]" value="Fresh that day"><span class="chip-face">Fresh that day</span></label>
+          <label class="chip"><input type="checkbox" name="usp[]" value="Authentic recipe"><span class="chip-face">Authentic recipe</span></label>
+          <label class="chip"><input type="checkbox" name="usp[]" value="No preservatives"><span class="chip-face">No preservatives</span></label>
+          <label class="chip"><input type="checkbox" name="usp[]" value="Small batches"><span class="chip-face">Small batches</span></label>
+          <label class="chip"><input type="checkbox" name="usp[]" value="Family recipe"><span class="chip-face">Family recipe</span></label>
+          <label class="chip"><input type="checkbox" name="usp[]" value="Fluffier dough"><span class="chip-face">Fluffier dough</span></label>
+        </div>
+        <div class="detail"><input type="text" name="usp_note" placeholder="Anything else that sets them apart?"></div>
+      </fieldset>
 
-<!-- Submit -->
-<button type="submit">Submit</button>
+      <fieldset class="q">
+        <legend class="q-label">Portion size?</legend>
+        <div class="chips">
+          <label class="chip"><input type="radio" name="portion" value="Regular"><span class="chip-face">Regular</span></label>
+          <label class="chip"><input type="radio" name="portion" value="Jumbo"><span class="chip-face">Jumbo</span></label>
+          <label class="chip"><input type="radio" name="portion" value="Bite-size"><span class="chip-face">Bite-size</span></label>
+        </div>
+        <div class="detail"><input type="text" name="portion_note" placeholder="e.g. ~90g each, filling-packed"></div>
+      </fieldset>
+    </section>
 
-</form>
+    <!-- ============ 5. PRICES ============ -->
+    <section class="card">
+      <div class="sec-head"><span class="badge">5</span><span class="eyebrow">Prices &amp; deals</span></div>
+      <h2 class="sec-title">What it costs</h2>
 
+      <fieldset class="q">
+        <legend class="q-label">Price per bun?</legend>
+        <div class="chips">
+          <label class="chip"><input type="radio" name="price_each" value="Under $3"><span class="chip-face">Under $3</span></label>
+          <label class="chip"><input type="radio" name="price_each" value="$3–4"><span class="chip-face">$3–4</span></label>
+          <label class="chip"><input type="radio" name="price_each" value="$4–5"><span class="chip-face">$4–5</span></label>
+          <label class="chip"><input type="radio" name="price_each" value="$5–6"><span class="chip-face">$5–6</span></label>
+          <label class="chip"><input type="radio" name="price_each" value="$6+"><span class="chip-face">$6+</span></label>
+        </div>
+        <div class="detail"><input type="text" name="price_note" placeholder="Exact prices help — e.g. $4 each"></div>
+      </fieldset>
+
+      <fieldset class="q">
+        <legend class="q-label">Bundles or packs?</legend>
+        <div class="chips">
+          <label class="chip"><input type="radio" name="bundles" value="Yes"><span class="chip-face">Yes</span></label>
+          <label class="chip"><input type="radio" name="bundles" value="No"><span class="chip-face">No</span></label>
+        </div>
+        <div class="detail"><input type="text" name="bundles_note" placeholder="e.g. 6 for $15, mixed box $25"></div>
+      </fieldset>
+
+      <fieldset class="q">
+        <legend class="q-label">Minimum order?</legend>
+        <div class="chips">
+          <label class="chip"><input type="radio" name="min_order" value="No minimum"><span class="chip-face">No minimum</span></label>
+          <label class="chip"><input type="radio" name="min_order" value="Yes"><span class="chip-face">Yes</span></label>
+        </div>
+        <div class="detail"><input type="text" name="min_order_note" placeholder="e.g. min 6 buns"></div>
+      </fieldset>
+
+      <fieldset class="q">
+        <legend class="q-label">Opening / launch offer?</legend>
+        <div class="q-help">A first-week deal really helps a new business — worth adding one?</div>
+        <div class="chips">
+          <label class="chip"><input type="checkbox" name="launch_offer[]" value="Grand-opening discount"><span class="chip-face">Opening discount</span></label>
+          <label class="chip"><input type="checkbox" name="launch_offer[]" value="Free delivery"><span class="chip-face">Free delivery</span></label>
+          <label class="chip"><input type="checkbox" name="launch_offer[]" value="Buy X get 1 free"><span class="chip-face">Buy X get 1 free</span></label>
+          <label class="chip"><input type="checkbox" name="launch_offer[]" value="Free sample"><span class="chip-face">Free sample</span></label>
+          <label class="chip"><input type="checkbox" name="launch_offer[]" value="None yet"><span class="chip-face">None yet</span></label>
+        </div>
+        <div class="detail"><input type="text" name="launch_offer_note" placeholder="Details — e.g. 10% off first order this week"></div>
+      </fieldset>
+    </section>
+
+    <!-- ============ 6. ORDERING ============ -->
+    <section class="card">
+      <div class="sec-head"><span class="badge">6</span><span class="eyebrow">Ordering</span></div>
+      <h2 class="sec-title">How people buy</h2>
+
+      <fieldset class="q">
+        <legend class="q-label">How do people order?</legend>
+        <div class="chips">
+          <label class="chip"><input type="checkbox" name="order_methods[]" value="Instagram DM"><span class="chip-face">Instagram DM</span></label>
+          <label class="chip"><input type="checkbox" name="order_methods[]" value="Text"><span class="chip-face">Text</span></label>
+          <label class="chip"><input type="checkbox" name="order_methods[]" value="Call"><span class="chip-face">Call</span></label>
+          <label class="chip"><input type="checkbox" name="order_methods[]" value="Facebook"><span class="chip-face">Facebook</span></label>
+          <label class="chip"><input type="checkbox" name="order_methods[]" value="WhatsApp"><span class="chip-face">WhatsApp</span></label>
+          <label class="chip"><input type="checkbox" name="order_methods[]" value="Website"><span class="chip-face">Website</span></label>
+        </div>
+        <div class="detail"><input type="text" name="order_methods_note" placeholder="Other?"></div>
+      </fieldset>
+
+      <div class="q">
+        <label class="q-label" for="contact">Contact to show in the ad</label>
+        <div class="q-help">The @handle or number people should reach out to.</div>
+        <div class="detail"><input id="contact" type="text" name="contact" placeholder="e.g. @mamalinsbuns or 04XX XXX XXX"></div>
+      </div>
+
+      <fieldset class="q">
+        <legend class="q-label">Pickup or delivery?</legend>
+        <div class="chips">
+          <label class="chip"><input type="radio" name="service" value="Pickup"><span class="chip-face">Pickup</span></label>
+          <label class="chip"><input type="radio" name="service" value="Delivery"><span class="chip-face">Delivery</span></label>
+          <label class="chip"><input type="radio" name="service" value="Both"><span class="chip-face">Both</span></label>
+        </div>
+        <div class="detail"><input type="text" name="service_note" placeholder="Delivery area / any fee?"></div>
+      </fieldset>
+
+      <fieldset class="q">
+        <legend class="q-label">How far ahead to order?</legend>
+        <div class="chips">
+          <label class="chip"><input type="radio" name="lead_time" value="Same day"><span class="chip-face">Same day</span></label>
+          <label class="chip"><input type="radio" name="lead_time" value="1 day notice"><span class="chip-face">1 day notice</span></label>
+          <label class="chip"><input type="radio" name="lead_time" value="2–3 days"><span class="chip-face">2–3 days</span></label>
+          <label class="chip"><input type="radio" name="lead_time" value="Weekly batches"><span class="chip-face">Weekly batches</span></label>
+        </div>
+        <div class="detail"><input type="text" name="lead_time_note" placeholder="Anything to add?"></div>
+      </fieldset>
+
+      <fieldset class="q">
+        <legend class="q-label">Payment?</legend>
+        <div class="chips">
+          <label class="chip"><input type="checkbox" name="payment[]" value="Cash"><span class="chip-face">Cash</span></label>
+          <label class="chip"><input type="checkbox" name="payment[]" value="Bank transfer"><span class="chip-face">Bank transfer</span></label>
+          <label class="chip"><input type="checkbox" name="payment[]" value="PayID"><span class="chip-face">PayID</span></label>
+          <label class="chip"><input type="checkbox" name="payment[]" value="Card"><span class="chip-face">Card</span></label>
+          <label class="chip"><input type="checkbox" name="payment[]" value="Other"><span class="chip-face">Other</span></label>
+        </div>
+        <div class="detail"><input type="text" name="payment_note" placeholder="Other?"></div>
+      </fieldset>
+    </section>
+
+    <!-- ============ 7. THE VIBE ============ -->
+    <section class="card">
+      <div class="sec-head"><span class="badge">7</span><span class="eyebrow">The vibe</span></div>
+      <h2 class="sec-title">How the reel should feel</h2>
+
+      <fieldset class="q">
+        <legend class="q-label">Who's it for?</legend>
+        <div class="chips">
+          <label class="chip"><input type="checkbox" name="audience[]" value="Families"><span class="chip-face">Families</span></label>
+          <label class="chip"><input type="checkbox" name="audience[]" value="Students"><span class="chip-face">Students</span></label>
+          <label class="chip"><input type="checkbox" name="audience[]" value="Office lunch crowd"><span class="chip-face">Office lunch</span></label>
+          <label class="chip"><input type="checkbox" name="audience[]" value="Foodies"><span class="chip-face">Foodies</span></label>
+          <label class="chip"><input type="checkbox" name="audience[]" value="Local community"><span class="chip-face">Local community</span></label>
+          <label class="chip"><input type="checkbox" name="audience[]" value="Everyone"><span class="chip-face">Everyone</span></label>
+        </div>
+        <div class="detail"><input type="text" name="audience_note" placeholder="Anyone specific?"></div>
+      </fieldset>
+
+      <fieldset class="q">
+        <legend class="q-label">Feel of the video?</legend>
+        <div class="chips">
+          <label class="chip"><input type="checkbox" name="feel[]" value="Fun & playful"><span class="chip-face">Fun &amp; playful</span></label>
+          <label class="chip"><input type="checkbox" name="feel[]" value="Warm & homey"><span class="chip-face">Warm &amp; homey</span></label>
+          <label class="chip"><input type="checkbox" name="feel[]" value="Authentic & traditional"><span class="chip-face">Authentic</span></label>
+          <label class="chip"><input type="checkbox" name="feel[]" value="Fresh & modern"><span class="chip-face">Fresh &amp; modern</span></label>
+          <label class="chip"><input type="checkbox" name="feel[]" value="Bold & mouth-watering"><span class="chip-face">Mouth-watering</span></label>
+        </div>
+        <div class="detail"><input type="text" name="feel_note" placeholder="Anything to add?"></div>
+      </fieldset>
+
+      <fieldset class="q">
+        <legend class="q-label">Music?</legend>
+        <div class="chips">
+          <label class="chip"><input type="radio" name="music" value="Upbeat / trendy"><span class="chip-face">Upbeat / trendy</span></label>
+          <label class="chip"><input type="radio" name="music" value="Chill"><span class="chip-face">Chill</span></label>
+          <label class="chip"><input type="radio" name="music" value="Traditional Chinese"><span class="chip-face">Traditional</span></label>
+          <label class="chip"><input type="radio" name="music" value="No preference"><span class="chip-face">No preference</span></label>
+        </div>
+        <div class="detail"><input type="text" name="music_note" placeholder="A song or trend in mind?"></div>
+      </fieldset>
+
+      <div class="q">
+        <label class="q-label" for="hook">One line you want people to remember</label>
+        <div class="q-help">Your hook / tagline.</div>
+        <div class="detail"><input id="hook" type="text" name="hook" placeholder="e.g. Real bao, made by hand this morning"></div>
+      </div>
+
+      <div class="q">
+        <label class="q-label" for="on_screen">Words to flash on screen</label>
+        <div class="q-help">Short punchy bits.</div>
+        <div class="detail"><input id="on_screen" type="text" name="on_screen" placeholder="e.g. Fresh daily · $4 each · DM to order"></div>
+      </div>
+
+      <fieldset class="q">
+        <legend class="q-label">Call to action?</legend>
+        <div class="chips">
+          <label class="chip"><input type="checkbox" name="cta[]" value="Order now"><span class="chip-face">Order now</span></label>
+          <label class="chip"><input type="checkbox" name="cta[]" value="DM to order"><span class="chip-face">DM to order</span></label>
+          <label class="chip"><input type="checkbox" name="cta[]" value="Try them today"><span class="chip-face">Try them today</span></label>
+          <label class="chip"><input type="checkbox" name="cta[]" value="Support local"><span class="chip-face">Support local</span></label>
+          <label class="chip"><input type="checkbox" name="cta[]" value="Limited batches"><span class="chip-face">Limited — get in quick</span></label>
+        </div>
+        <div class="detail"><input type="text" name="cta_note" placeholder="Your own wording?"></div>
+      </fieldset>
+
+      <div class="q">
+        <label class="q-label" for="hashtags">Hashtags to use</label>
+        <div class="detail"><input id="hashtags" type="text" name="hashtags" placeholder="e.g. #sydneyeats #bao #homemade"></div>
+      </div>
+
+      <div class="q">
+        <label class="q-label" for="avoid">Anything to avoid?</label>
+        <div class="q-help">Anything you don't want shown or said.</div>
+        <div class="detail"><input id="avoid" type="text" name="avoid" placeholder="Optional"></div>
+      </div>
+    </section>
+
+    <button class="send" type="submit">Send it over →</button>
+    <p class="foot">Goes straight to me — I'll take it from here 🥟</p>
+  </form>
+
+</div>
 </body>
 </html>
