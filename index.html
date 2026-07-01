@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Bun Business Info Form</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    max-width: 700px;
+    margin: 20px auto;
+    padding: 20px;
+  }
+  label {
+    font-weight: bold;
+  }
+  input, textarea, select {
+    width: 100%;
+    padding: 8px;
+    margin: 8px 0 16px;
+  }
+</style>
+</head>
+<body>
+
+<h2>Chinese Bun Business – Ad Info Form</h2>
+
+<form action="https://formspree.io/f/mojokvlb" method="POST">
+
+<!-- Basic Info -->
+<label>Business Name</label>
+<input type="text" name="business_name">
+
+<label>Short tagline (one sentence for ads)</label>
+<input type="text" name="tagline" placeholder="Example: Fresh handmade buns every day!">
+
+<label>Location (Suburb or area)</label>
+<input type="text" name="location">
+
+<!-- Products -->
+<label>What buns do you sell?</label>
+<textarea name="products" placeholder="Example: BBQ pork buns, chicken buns, veggie buns"></textarea>
+
+<label>Price range</label>
+<input type="text" name="price_range" placeholder="Example: $3 each / 3 for $8">
+
+<label>Best selling item</label>
+<input type="text" name="best_seller">
+
+<!-- Selling Points -->
+<label>What makes your buns special? (tick all that apply)</label><br>
+<input type="checkbox" name="special[]" value="Homemade"> Homemade<br>
+<input type="checkbox" name="special[]" value="Fresh daily"> Fresh daily<br>
+<input type="checkbox" name="special[]" value="Authentic recipe"> Authentic recipe<br>
+<input type="checkbox" name="special[]" value="No preservatives"> No preservatives<br>
+<input type="checkbox" name="special[]" value="Family recipe"> Family recipe<br>
+
+<label>Anything else unique?</label>
+<textarea name="unique"></textarea>
+
+<!-- Ordering -->
+<label>How do customers order?</label>
+<select name="ordering">
+  <option>Instagram DM</option>
+  <option>Phone</option>
+  <option>Text message</option>
+  <option>Other</option>
+</select>
+
+<label>Contact info (phone or IG)</label>
+<input type="text" name="contact">
+
+<label>Pickup or delivery?</label><br>
+<input type="checkbox" name="service[]" value="Pickup"> Pickup<br>
+<input type="checkbox" name="service[]" value="Delivery"> Delivery<br>
+
+<!-- Ad Content -->
+<label>One short sentence you want in the video</label>
+<input type="text" name="main_message" placeholder="Example: Try Melbourne’s freshest buns!">
+
+<label>Any promotions?</label>
+<input type="text" name="promotion" placeholder="Example: Opening special 10% off">
+
+<label>Tone of the ad</label>
+<select name="tone">
+  <option>Fun</option>
+  <option>Professional</option>
+  <option>Luxury</option>
+  <option>Casual</option>
+</select>
+
+<!-- Submit -->
+<button type="submit">Submit</button>
+
+</form>
+
+</body>
+</html>
